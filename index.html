@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>InstaKi - Rede Social</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #000;
+      color: white;
+    }
+
+    /* Login Screen */
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .login-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 350px;
+      color: #333;
+    }
+
+    .login-card h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #667eea;
+    }
+
+    .login-card input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    .login-card button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .switch-btn {
+      text-align: center;
+      margin-top: 15px;
+      color: #667eea;
+      cursor: pointer;
+    }
+
+    /* App Container */
+    .app-container {
+      display: none;
+      padding-bottom: 70px;
+    }
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #000;
+      padding: 15px;
+      text-align: center;
+      border-bottom: 1px solid #333;
+      z-index: 1000;
+    }
+
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #000;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px;
+      border-top: 1px solid #333;
+      z-index: 1000;
+    }
+
+    .nav-item {
+      text-align: center;
+      font-size: 12px;
+      color: #888;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: #0095f6;
+    }
+
+    .nav-item span {
+      font-size: 24px;
+      display: block;
+    }
+
+    .screen {
+      display: none;
+      padding-top: 70px;
+      padding-bottom: 70px;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .post-card {
+      background: #121212;
+      margin: 10px;
+      padding: 15px;
+      border-radius: 15px;
+      border: 1px solid #222;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      font-weight: bold;
+    }
+
+    .post-user {
+      font-weight: bold;
+      flex: 1;
+    }
+
+    .post-time {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .post-text {
+      margin: 10px 0;
+      line-height: 1.4;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 20px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #222;
+    }
+
+    .action-btn {
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .action-btn.liked {
+      color: #ff4757;
+    }
+
+    .comments-section {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #222;
+      display: none;
+    }
+
+    .comment {
+      display: flex;
+      gap: 10px;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    .comment-user {
+      font-weight: bold;
+      color: #0095f6;
+    }
+
+    .comment-input {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .comment-input input {
+      flex: 1;
+      padding: 8px;
+      border-radius: 20px;
+      border: 1px solid #333;
+      background: #1a1a1a;
+      color: white;
+    }
+
+    .comment-input button {
+      width: auto;
+      padding: 8px 15px;
+      background: #0095f6;
+    }
+
+    .post-form {
+      background: #121212;
+      margin: 10px;
+      padding: 15px;
+      border-radius: 15px;
+    }
+
+    .post-form textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #333;
+      background: #1a1a1a;
+      color: white;
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    .post-form button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      background: #0095f6;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .chat-messages {
+      height: calc(100vh - 180px);
+      overflow-y: auto;
+      padding: 15px;
+    }
+
+    .chat-message {
+      margin: 10px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-message.own {
+      align-items: flex-end;
+    }
+
+    .message-bubble {
+      max-width: 70%;
+      padding: 10px 15px;
+      border-radius: 20px;
+      background: #1a1a1a;
+    }
+
+    .chat-message.own .message-bubble {
+      background: #0095f6;
+    }
+
+    .message-user {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 3px;
+    }
+
+    .chat-input {
+      display: flex;
+      gap: 10px;
+      padding: 15px;
+      background: #121212;
+      border-top: 1px solid #333;
+      position: fixed;
+      bottom: 70px;
+      left: 0;
+      right: 0;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 25px;
+      border: 1px solid #333;
+      background: #1a1a1a;
+      color: white;
+    }
+
+    .chat-input button {
+      width: auto;
+      padding: 10px 20px;
+      background: #0095f6;
+      border: none;
+      border-radius: 25px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .profile-card {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 48px;
+    }
+
+    .profile-card button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      background: #0095f6;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: #ff4757 !important;
+    }
+
+    select {
+      width: calc(100% - 20px);
+      margin: 10px;
+      padding: 12px;
+      background: #1a1a1a;
+      color: white;
+      border: 1px solid #333;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Login Screen -->
+<div id="loginScreen" class="login-container">
+  <div class="login-card">
+    <h2>📱 InstaKi</h2>
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Senha (min 6)">
+    <button onclick="doLogin()">Entrar</button>
+    <div class="switch-btn" onclick="showRegister()">Criar conta</div>
+  </div>
+</div>
+
+<!-- Register Screen -->
+<div id="registerScreen" class="login-container" style="display:none">
+  <div class="login-card">
+    <h2>📱 Criar Conta</h2>
+    <input type="email" id="registerEmail" placeholder="Email">
+    <input type="password" id="registerPassword" placeholder="Senha (min 6)">
+    <button onclick="doRegister()">Registrar</button>
+    <div class="switch-btn" onclick="showLogin()">Voltar</div>
+  </div>
+</div>
+
+<!-- App Container -->
+<div id="appContainer" class="app-container">
+  <div class="header">
+    <h1 id="screenTitle">📱 Feed</h1>
+  </div>
+
+  <div id="feedScreen" class="screen active">
+    <div class="post-form">
+      <textarea id="postText" rows="2" placeholder="O que você está pensando?"></textarea>
+      <button onclick="createPost()">📤 Publicar</button>
+    </div>
+    <div id="feedContainer"></div>
+  </div>
+
+  <div id="globalChatScreen" class="screen">
+    <div id="globalMessages" class="chat-messages"></div>
+    <div class="chat-input">
+      <input type="text" id="globalMessageInput" placeholder="Mensagem global...">
+      <button onclick="sendGlobalMessage()">Enviar</button>
+    </div>
+  </div>
+
+  <div id="privateChatScreen" class="screen">
+    <select id="userSelect" onchange="loadPrivateChat()">
+      <option value="">Selecione um usuário</option>
+    </select>
+    <div id="privateMessages" class="chat-messages"></div>
+    <div class="chat-input">
+      <input type="text" id="privateMessageInput" placeholder="Mensagem privada...">
+      <button onclick="sendPrivateMessage()">Enviar</button>
+    </div>
+  </div>
+
+  <div id="profileScreen" class="screen">
+    <div class="profile-card">
+      <div class="profile-avatar">👤</div>
+      <h3 id="profileEmail"></h3>
+      <button onclick="logout()">🚪 Sair</button>
+      <button class="btn-danger" onclick="deleteAccount()">⚠️ Deletar Conta</button>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <div class="nav-item active" onclick="switchScreen('feed')">
+      <span>📱</span>
+      <div>Feed</div>
+    </div>
+    <div class="nav-item" onclick="switchScreen('globalChat')">
+      <span>🌍</span>
+      <div>Global</div>
+    </div>
+    <div class="nav-item" onclick="switchScreen('privateChat')">
+      <span>💬</span>
+      <div>Privado</div>
+    </div>
+    <div class="nav-item" onclick="switchScreen('profile')">
+      <span>👤</span>
+      <div>Perfil</div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, deleteUser } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-auth.js";
+  import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, doc, updateDoc, arrayUnion, arrayRemove, getDoc, setDoc, getDocs, where, deleteDoc } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB5Mp_18UrPCqy950PXgcIj2MphENFq9to",
+    authDomain: "instaki-5ce3e.firebaseapp.com",
+    projectId: "instaki-5ce3e",
+    storageBucket: "instaki-5ce3e.firebasestorage.app",
+    messagingSenderId: "82351669594",
+    appId: "1:82351669594:web:f05ff4e4511ccf7a3f7363"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUser = null;
+
+  window.showRegister = () => {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('registerScreen').style.display = 'flex';
+  };
+
+  window.showLogin = () => {
+    document.getElementById('registerScreen').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+  };
+
+  window.doLogin = async () => {
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    if (!email || !password) return alert('Preencha tudo');
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      alert('Login OK!');
+    } catch(e) { alert('Erro: ' + e.message); }
+  };
+
+  window.doRegister = async () => {
+    const email = document.getElementById('registerEmail').value;
+    const password = document.getElementById('registerPassword').value;
+    if (!email || !password) return alert('Preencha tudo');
+    if (password.length < 6) return alert('Senha precisa ter 6+ caracteres');
+    try {
+      await createUserWithEmailAndPassword(auth, email, password);
+      alert('Conta criada!');
+    } catch(e) { alert('Erro: ' + e.message); }
+  };
+
+  window.logout = async () => { await signOut(auth); alert('Saiu'); };
+  
+  window.deleteAccount = async () => {
+    if(confirm('Deletar conta permanentemente?')) {
+      try { await deleteUser(currentUser); alert('Conta deletada'); } 
+      catch(e) { alert('Erro: ' + e.message); }
+    }
+  };
+
+  window.createPost = async () => {
+    const text = document.getElementById('postText').value;
+    if(!text.trim()) return alert('Digite algo');
+    await addDoc(collection(db, "posts"), {
+      text: text, userId: currentUser.uid, userEmail: currentUser.email,
+      time: Date.now(), likes: [], comments: []
+    });
+    document.getElementById('postText').value = '';
+    alert('Postado!');
+  };
+
+  window.likePost = async (postId) => {
+    const postRef = doc(db, "posts", postId);
+    const postDoc = await getDoc(postRef);
+    const likes = postDoc.data().likes || [];
+    if(likes.includes(currentUser.uid)) {
+      await updateDoc(postRef, { likes: arrayRemove(currentUser.uid) });
+    } else {
+      await updateDoc(postRef, { likes: arrayUnion(currentUser.uid) });
+    }
+  };
+
+  window.showComments = (postId) => {
+    const div = document.getElementById(`comments-${postId}`);
+    div.style.display = div.style.display === 'none' ? 'block' : 'none';
+  };
+
+  window.addComment = async (postId) => {
+    const input = document.getElementById(`comment-${postId}`);
+    const text = input.value;
+    if(!text.trim()) return;
+    await updateDoc(doc(db, "posts", postId), {
+      comments: arrayUnion({ userId: currentUser.uid, userEmail: currentUser.email, text, time: Date.now() })
+    });
+    input.value = '';
+  };
+
+  window.sendGlobalMessage = async () => {
+    const input = document.getElementById('globalMessageInput');
+    const text = input.value;
+    if(!text.trim()) return;
+    await addDoc(collection(db, "globalChat"), {
+      userId: currentUser.uid, userEmail: currentUser.email, text, time: Date.now()
+    });
+    input.value = '';
+  };
+
+  window.loadPrivateChat = async () => {
+    const selectedUser = document.getElementById('userSelect').value;
+    if(!selectedUser) return;
+    const chatId = [currentUser.uid, selectedUser].sort().join('_');
+    const q = query(collection(db, `privateChats/${chatId}/messages`), orderBy("time", "asc"));
+    onSnapshot(q, (snapshot) => {
+      const container = document.getElementById('privateMessages');
+      container.innerHTML = '';
+      snapshot.forEach(doc => {
+        const msg = doc.data();
+        const isOwn = msg.userId === currentUser.uid;
+        container.innerHTML += `
+          <div class="chat-message ${isOwn ? 'own' : ''}">
+            <div class="message-bubble">
+              <div class="message-user">${msg.userEmail.split('@')[0]}</div>
+              <div>${escapeHtml(msg.text)}</div>
+            </div>
+          </div>
+        `;
+      });
+      container.scrollTop = container.scrollHeight;
+    });
+  };
+
+  window.sendPrivateMessage = async () => {
+    const selectedUser = document.getElementById('userSelect').value;
+    const input = document.getElementById('privateMessageInput');
+    const text = input.value;
+    if(!text.trim() || !selectedUser) return;
+    const chatId = [currentUser.uid, selectedUser].sort().join('_');
+    await addDoc(collection(db, `privateChats/${chatId}/messages`), {
+      userId: currentUser.uid, userEmail: currentUser.email, text, time: Date.now()
+    });
+    input.value = '';
+  };
+
+  async function loadUsers() {
+    const usersSnapshot = await getDocs(collection(db, "users"));
+    const select = document.getElementById('userSelect');
+    select.innerHTML = '<option value="">Selecione um usuário</option>';
+    usersSnapshot.forEach(doc => {
+      if(doc.id !== currentUser.uid) {
+        select.innerHTML += `<option value="${doc.id}">${doc.data().email.split('@')[0]}</option>`;
+      }
+    });
+  }
+
+  function loadFeed() {
+    const q = query(collection(db, "posts"), orderBy("time", "desc"));
+    onSnapshot(q, (snapshot) => {
+      const container = document.getElementById('feedContainer');
+      container.innerHTML = '';
+      snapshot.forEach(doc => {
+        const post = doc.data();
+        const postId = doc.id;
+        const isLiked = post.likes?.includes(currentUser?.uid);
+        const commentsHtml = (post.comments || []).map(c => `
+          <div class="comment">
+            <span class="comment-user">${c.userEmail.split('@')[0]}:</span>
+            <span>${escapeHtml(c.text)}</span>
+          </div>
+        `).join('');
+        container.innerHTML += `
+          <div class="post-card">
+            <div class="post-header">
+              <div class="avatar">${post.userEmail?.charAt(0).toUpperCase()}</div>
+              <div class="post-user">${post.userEmail?.split('@')[0]}</div>
+              <div class="post-time">${new Date(post.time).toLocaleString()}</div>
+            </div>
+            <div class="post-text">${escapeHtml(post.text)}</div>
+            <div class="post-actions">
+              <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="likePost('${postId}')">❤️ ${post.likes?.length || 0}</button>
+              <button class="action-btn" onclick="showComments('${postId}')">💬 ${post.comments?.length || 0}</button>
+            </div>
+            <div class="comments-section" id="comments-${postId}">
+              ${commentsHtml}
+              <div class="comment-input">
+                <input type="text" id="comment-${postId}" placeholder="Comentário...">
+                <button onclick="addComment('${postId}')">Enviar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    });
+  }
+
+  function loadGlobalChat() {
+    const q = query(collection(db, "globalChat"), orderBy("time", "asc"));
+    onSnapshot(q, (snapshot) => {
+      const container = document.getElementById('globalMessages');
+      container.innerHTML = '';
+      snapshot.forEach(doc => {
+        const msg = doc.data();
+        const isOwn = msg.userId === currentUser.uid;
+        container.innerHTML += `
+          <div class="chat-message ${isOwn ? 'own' : ''}">
+            <div class="message-bubble">
+              <div class="message-user">${msg.userEmail.split('@')[0]}</div>
+              <div>${escapeHtml(msg.text)}</div>
+            </div>
+          </div>
+        `;
+      });
+      container.scrollTop = container.scrollHeight;
+    });
+  }
+
+  window.switchScreen = (screen) => {
+    ['feed', 'globalChat', 'privateChat', 'profile'].forEach(s => {
+      document.getElementById(`${s}Screen`).classList.remove('active');
+    });
+    document.getElementById(`${screen}Screen`).classList.add('active');
+    const titles = { feed:'📱 Feed', globalChat:'🌍 Chat Global', privateChat:'💬 Chat Privado', profile:'👤 Perfil' };
+    document.getElementById('screenTitle').innerText = titles[screen];
+    document.querySelectorAll('.nav-item').forEach((item, idx) => {
+      item.classList.toggle('active', idx === ['feed','globalChat','privateChat','profile'].indexOf(screen));
+    });
+    if(screen === 'privateChat') loadUsers();
+  };
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if(user) {
+      currentUser = user;
+      document.getElementById('profileEmail').innerText = user.email;
+      document.getElementById('appContainer').style.display = 'block';
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('registerScreen').style.display = 'none';
+      await setDoc(doc(db, "users", user.uid), { email: user.email, uid: user.uid }, { merge: true });
+      loadFeed();
+      loadGlobalChat();
+    } else {
+      currentUser = null;
+      document.getElementById('appContainer').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+    }
+  });
+</script>
+
+</body>
+</html>
